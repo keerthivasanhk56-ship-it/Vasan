@@ -1,6 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/", "destination": "/keerthivasan-portfolio/index.html" },
-    { "source": "/(.*)", "destination": "/keerthivasan-portfolio/$1" }
-  ]
-}
