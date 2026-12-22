@@ -292,3 +292,20 @@ h1 em .wd>span{background-image:linear-gradient(90deg,#D67F5E,#8E7FD4,#5C9DC2,#D
 .me img{animation:bob 4s ease-in-out infinite,ring 3.2s ease-out infinite}@keyframes ring{0%{box-shadow:0 0 0 0 rgba(179,168,232,.55)}100%{box-shadow:0 0 0 16px rgba(179,168,232,0)}}
 .chips span,.cats a,.tools span{transition:transform .3s,background .3s,color .3s,border-color .3s}.chips span:hover,.tools span:hover{transform:translateY(-2px)}
 
+
+.cats button{font:500 14px var(--sans);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 16px;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .3s}.cats button:hover{background:var(--c4);color:var(--soft);border-color:var(--c4);transform:translateY(-2px)}.cats button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@keyframes catin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}.catin{animation:catin .6s cubic-bezier(.22,.7,.2,1)}
+#gd-card{column-count:2}#gd-letter{column-count:1;max-width:560px}@media(max-width:560px){#gd-card{column-count:1}}
+.cert2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px)}.cf{margin:0}.cf img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff;box-shadow:0 14px 30px -18px rgba(59,55,68,.35);cursor:zoom-in;transition:transform .35s,box-shadow .35s}.cf:hover img{transform:translateY(-5px);box-shadow:0 22px 38px -18px rgba(59,55,68,.4)}.cf figcaption{padding-top:12px}.cf figcaption b{display:block;font-weight:600}.cf figcaption span{color:var(--mute);font-size:14px}
+.certall{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:30px}.certall .cf img{aspect-ratio:4/3;object-fit:contain;padding:8px}
+.gtbox{margin-top:64px;max-width:900px;background:var(--bg);color:var(--ink);border-radius:18px;padding:clamp(24px,4vw,52px);box-shadow:0 24px 50px -30px rgba(59,55,68,.35)}.gtbox h3{font-size:clamp(2rem,4vw,3rem);margin-bottom:6px}.gtbox>p{color:var(--mute);margin-bottom:28px}
+.gtr{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}.gtbox label{display:block;font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.gtbox input,.gtbox textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:400 16px var(--sans);letter-spacing:0;text-transform:none;transition:border-color .3s,box-shadow .3s,background .3s}.gtbox textarea{resize:vertical;min-height:150px}.gtbox input:focus,.gtbox textarea:focus{outline:none;border-color:var(--c4);box-shadow:0 0 0 4px color-mix(in srgb,var(--c4) 30%,transparent);background:var(--bg)}.gtbox ::placeholder{color:var(--mute);opacity:.7}
+.gts{text-align:center;margin-top:24px}.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important}.fs{text-align:center;margin-top:14px;font-size:14px;color:var(--mute);min-height:1.4em}.fs.ok{color:#4c8a6a}.fs.err{color:#b4584a}
+@media(max-width:900px){.cert2,.gtr{grid-template-columns:1fr}}
+
+.ctw{display:grid;grid-template-columns:1fr;gap:clamp(28px,5vw,80px);align-items:start}.ctr .gtbox{margin-top:0;max-width:none}
+@media(min-width:901px){.ctw{grid-template-columns:1.05fr .95fr}.ct h2{font-size:clamp(2.6rem,5.2vw,5.4rem);max-width:none}.ctl .cl{grid-template-columns:1fr 1fr}.ctl .cl>*{grid-column:auto!important}}
+.tgw{display:flex;align-items:center;gap:6px;margin-left:16px}.links{margin-left:auto}
+.tg{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .45s cubic-bezier(.22,.7,.2,1),background .3s,border-color .3s}.tg:hover{transform:rotate(25deg);border-color:var(--c4)}.tg svg{width:20px;height:20px}.tg .sun{display:none}:root[data-theme="dark"] .tg .sun{display:block}:root[data-theme="dark"] .tg .moon{display:none}
+body,header{transition:background-color .45s,color .45s,border-color .45s}
+@media(max-width:900px){.tgw{margin-left:auto}}
