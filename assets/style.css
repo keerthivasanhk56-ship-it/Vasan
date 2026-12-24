@@ -351,3 +351,8 @@ section{padding:clamp(64px,8vw,108px) 0}.sh{margin-bottom:clamp(28px,4vw,44px)}.
 #gd-print figure{flex:0 1 auto;width:fit-content;max-width:min(100%,620px);justify-self:auto;margin:0}
 #gd-print figure img{display:block;width:auto;max-width:100%;max-height:420px;height:auto;object-fit:contain;margin-inline:auto}
 @media(max-width:560px){#gd-print{justify-content:center;gap:18px}#gd-print figure{max-width:100%}}
+
+
+/* Left-align the brochure and poster cards within their gallery. */
+#gd-print{justify-content:flex-start}
+#gd-print figure{margin-left:0;margin-right:0}
