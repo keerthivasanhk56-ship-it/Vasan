@@ -402,3 +402,40 @@ section{padding:clamp(64px,8vw,108px) 0}.sh{margin-bottom:clamp(28px,4vw,44px)}.
   #gd-print figure{max-width:100%;margin:0;}
   #gd-print figure img{max-height:560px;max-width:100%;height:auto;width:auto;object-fit:contain;}
 }
+
+
+/* Preview: bring the CPCL brochure closer to the DC poster and slightly reduce its size. */
+@media(min-width:901px){
+  #gd-print{
+    display:grid;
+    grid-template-columns:max-content max-content;
+    column-gap:18px;
+    row-gap:22px;
+    justify-content:start;
+    align-items:start;
+    width:100%;
+  }
+  #gd-print figure{
+    width:fit-content;
+    max-width:100%;
+    min-width:0;
+    justify-self:start;
+    margin:0;
+  }
+  #gd-print figure img{
+    display:block;
+    width:auto;
+    max-width:100%;
+    max-height:500px;
+    height:auto;
+    object-fit:contain;
+    margin:0 auto;
+  }
+  /* Slightly narrower brochure card while preserving the full artwork. */
+  #gd-print figure:nth-child(2){max-width:680px}
+}
+@media(max-width:900px){
+  #gd-print{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:18px}
+  #gd-print figure{max-width:100%;margin:0}
+  #gd-print figure img{max-height:560px;max-width:100%;height:auto;width:auto;object-fit:contain}
+}
