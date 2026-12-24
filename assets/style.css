@@ -362,3 +362,10 @@ section{padding:clamp(64px,8vw,108px) 0}.sh{margin-bottom:clamp(28px,4vw,44px)}.
 #gd-print figure{max-width:min(100%,680px)}
 #gd-print figure img{max-height:460px}
 #gd-print{justify-content:flex-start}
+
+
+/* Enlarge the brochure/poster gallery to the wider area marked in the review, retaining left alignment and full image proportions. */
+#gd-print{justify-content:flex-start;align-items:flex-start;gap:22px 24px}
+#gd-print figure{max-width:min(100%,900px)}
+#gd-print figure img{max-height:650px;max-width:100%;width:auto;height:auto;object-fit:contain}
+@media(max-width:900px){#gd-print figure{max-width:100%}#gd-print figure img{max-height:560px}}
