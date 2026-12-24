@@ -402,3 +402,22 @@ section{padding:clamp(64px,8vw,108px) 0}.sh{margin-bottom:clamp(28px,4vw,44px)}.
   #gd-print figure{max-width:100%;margin:0;}
   #gd-print figure img{max-height:560px;max-width:100%;height:auto;width:auto;object-fit:contain;}
 }
+
+
+/* Reduce only the horizontal white padding inside the DC poster and CPCL brochure cards. */
+#gd-print{
+  justify-content:start;
+  justify-items:start;
+  align-items:start;
+}
+#gd-print figure{
+  padding-left:4px;
+  padding-right:4px;
+  margin-left:0;
+  margin-right:0;
+  justify-self:start;
+}
+@media(max-width:900px){
+  #gd-print{justify-content:flex-start;justify-items:start}
+  #gd-print figure{margin-left:0;margin-right:0}
+}
