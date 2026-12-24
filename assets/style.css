@@ -332,3 +332,8 @@ section{padding:clamp(64px,8vw,108px) 0}.sh{margin-bottom:clamp(28px,4vw,44px)}.
 .cert3 .cf:first-child{grid-column:span 2}.cvall{display:grid;place-content:center;gap:10px;text-align:center;border:2px dashed var(--line);border-radius:12px;padding:18px;min-height:0;aspect-ratio:.68;align-self:start}.cvall b{font:400 clamp(1.8rem,3vw,2.6rem)/1 var(--serif)}.cvall span{color:var(--mute)}.cvall .btn{margin-top:8px}
 @media(max-width:900px){.cert3 .cf:first-child{grid-column:auto}}
 .gd figure img{width:auto;max-width:100%;max-height:420px;height:auto;object-fit:contain;margin:0 auto;display:block}
+
+
+/* Tighten graphic-design cards around contained artwork to avoid oversized white side gutters. */
+#gd-print figure{width:fit-content;max-width:100%;margin-inline:auto}
+#gd-print figure img{display:block;width:auto;max-width:100%;max-height:420px;height:auto;object-fit:contain;margin-inline:auto}
