@@ -77,36 +77,9 @@ if($('#pl'))$('#pl').addEventListener('click',function(){var U='https://www.figm
 (function(){var tabs=$('.cats');if(tabs){var cats=$$('.cat');function setF(f){$$('button',tabs).forEach(function(b){b.classList.toggle('on',b.dataset.f==f)});cats.forEach(function(c){var show=f=='all'||c.id==f;c.hidden=!show;if(show){c.classList.remove('catin');void c.offsetWidth;c.classList.add('catin')}});setTimeout(function(){if(window.rvf)rvf()},60)}window.setF=setF;tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setF(b.dataset.f)})}
 var CT=[["c_work","Work certificate","Ashok Leyland, Ennore · 2024–2026"],["c_buddy","Supportive Buddy","Ashok Leyland"],["c_intern","Internship training","SPowerZ Solutions Pvt. Ltd. · 2023"],["c_saksham","Certification of participation","Chennai Petroleum Corporation Limited · Saksham Cycle Day 2022"],["c_surya","Certificate of appreciation","SRF Vidyalaya, Manali · Surya Namaskar Yagnam 2021–2022"],["c_merit1920","Certificate of merit — Basketball (Winner)","Zone level games & sports · 2019–2020"],["c_merit1819","Certificate of merit — Basketball (Winner)","Zone level games & sports · 2018–2019"],["c_nirva","Certificate of participation — Drawing & painting","Inter-school competition · August 2019"],["c_ascent","Winner certificate","Ascent"],["c_abacus","Abacus certificate","Macro Brain Abacus"],["c_cancer","Certificate of social work","Global Cancer Concern India"],["c_sports1","Sports certificate — First place","Don Bosco Matriculation School"],["c_sports2","Sports certificate — First place","Don Bosco Matriculation School"],["c_pio","Merit certificate","St. Pio Matriculation School"]];
 var ca=$('#certall');if(ca){ca.innerHTML=CT.map(function(c){return'<figure class="cf"><img data-i="'+c[0]+'" data-zoom alt="'+c[1]+' — '+c[2]+'" loading="lazy"><figcaption><b>'+c[1]+'</b><span>'+c[2]+'</span></figcaption></figure>'}).join('');$$('[data-i]',ca).forEach(function(e){e.src=IMG[e.dataset.i]});var va=$('#va');va.addEventListener('click',function(){var o=ca.hidden;ca.hidden=!o;va.setAttribute('aria-expanded',o);va.textContent=o?'Hide certificates ↑':'View all certificates (14 more) ↓';if(o)ca.classList.add('catin')})}
-var fm=$('#gt');if(fm)fm.addEventListener('submit',function(e){
-  e.preventDefault();
-  var st=$('#fs'),d=new FormData(fm);
-  if(d.get('_honey'))return;
-  var n=(d.get('name')||'').trim(),m=(d.get('email')||'').trim(),g=(d.get('message')||'').trim();
-  if(!n||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(m)||!g){
-    st.textContent='Please fill in your name, a valid email and a message.';
-    st.className='fs err';return;
-  }
-  var bt=fm.querySelector('button');
-  if(!bt)return;
-  bt.disabled=true;st.className='fs';st.textContent='Sending…';
-  var payload={name:n,email:m,message:g,_subject:'New message from your portfolio — '+n,_replyto:m,_template:'table'};
-  fetch('https://formsubmit.co/ajax/c9dcea70919966ec4cd7cbe4c89c0f18',{
-    method:'POST',
-    headers:{'Content-Type':'application/json',Accept:'application/json'},
-    body:JSON.stringify(payload)
-  }).then(function(r){
-    return r.json().then(function(j){
-      if(!r.ok||!j||j.success===false||j.success==='false')throw new Error((j&&j.message)||'Submission failed');
-      return j;
-    });
-  }).then(function(){
-    fm.reset();st.className='fs ok';st.textContent='Thank you! Your message has been sent.';
-  }).catch(function(err){
-    console.error('FormSubmit error:',err);
-    st.className='fs err';
-    st.textContent='Sorry, your message could not be sent. Please try again later or email keerthivasanhk56@gmail.com directly.';
-  }).finally(function(){bt.disabled=false;});
-});})();
+var fm=$('#gt');if(fm)fm.addEventListener('submit',function(e){e.preventDefault();var st=$('#fs'),d=new FormData(fm);if(d.get('_honey'))return;var n=(d.get('name')||'').trim(),m=(d.get('email')||'').trim(),g=(d.get('message')||'').trim();if(!n||!/^\S+@\S+\.\S+$/.test(m)||!g){st.textContent='Please fill in your name, a valid email and a message.';st.className='fs err';return}
+var bt=fm.querySelector('button');bt.disabled=true;st.className='fs';st.textContent='Sending…';
+fetch('https://formsubmit.co/ajax/keerthivasanhk56@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:m,message:g,_subject:'New message from your portfolio — '+n,_replyto:m,_template:'table'})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&(j.success===false||j.success==='false'))throw 0;fm.reset();st.className='fs ok';st.textContent='Thank you! Your message has been sent.';bt.disabled=false}).catch(function(){st.textContent='Opening your email app to send the message…';bt.disabled=false;location.href='mailto:keerthivasanhk56@gmail.com?subject='+encodeURIComponent('Portfolio message from '+n)+'&body='+encodeURIComponent(g+'\n\n'+n+' ('+m+')')})})})();
 (function(){var b=$('#tt');if(!b)return;var r=document.documentElement;function cur(){return r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}function paint(){var n=cur();r.dataset.theme=n;b.setAttribute('aria-label',n=='dark'?'Switch to light theme':'Switch to dark theme');b.setAttribute('aria-pressed',n=='dark')}paint();b.addEventListener('click',function(){var n=cur()=='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}paint()})})();
 (function(){var d=$('#dl');if(!d)return;d.addEventListener('click',function(e){e.stopPropagation();if(!window.RPDF)return;e.preventDefault();var bin=atob(window.RPDF),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);function fb(){var a=document.createElement('a');a.href='data:application/pdf;base64,'+window.RPDF;a.download='Keerthivasan_Resume.pdf';document.body.appendChild(a);a.click();a.remove()}
 if(window.claude&&claude.use){claude.use('downloads').then(function(dn){if(!dn)return fb();return dn.save({filename:'Keerthivasan_Resume.pdf',data:u}).catch(function(){})}).catch(fb)}else fb()})})();
