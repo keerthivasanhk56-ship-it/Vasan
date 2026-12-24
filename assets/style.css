@@ -356,3 +356,9 @@ section{padding:clamp(64px,8vw,108px) 0}.sh{margin-bottom:clamp(28px,4vw,44px)}.
 /* Left-align the brochure and poster cards within their gallery. */
 #gd-print{justify-content:flex-start}
 #gd-print figure{margin-left:0;margin-right:0}
+
+
+/* Slightly enlarge poster and brochure cards while preserving the existing left alignment. */
+#gd-print figure{max-width:min(100%,680px)}
+#gd-print figure img{max-height:460px}
+#gd-print{justify-content:flex-start}
