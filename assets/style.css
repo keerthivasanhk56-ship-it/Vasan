@@ -369,3 +369,16 @@ section{padding:clamp(64px,8vw,108px) 0}.sh{margin-bottom:clamp(28px,4vw,44px)}.
 #gd-print figure{max-width:min(100%,900px)}
 #gd-print figure img{max-height:650px;max-width:100%;width:auto;height:auto;object-fit:contain}
 @media(max-width:900px){#gd-print figure{max-width:100%}#gd-print figure img{max-height:560px}}
+
+
+/* Keep the DC poster and CPCL outside brochure side-by-side on desktop. */
+@media(min-width:901px){
+  #gd-print{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:22px 24px;justify-content:start;align-items:start}
+  #gd-print figure{width:fit-content;max-width:100%;justify-self:start;margin:0}
+  #gd-print figure img{width:auto;max-width:100%;max-height:560px;height:auto;object-fit:contain}
+}
+@media(max-width:900px){
+  #gd-print{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:18px}
+  #gd-print figure{max-width:100%;margin:0}
+  #gd-print figure img{max-height:560px;max-width:100%;height:auto;width:auto;object-fit:contain}
+}
