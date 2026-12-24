@@ -382,3 +382,10 @@ section{padding:clamp(64px,8vw,108px) 0}.sh{margin-bottom:clamp(28px,4vw,44px)}.
   #gd-print figure{max-width:100%;margin:0}
   #gd-print figure img{max-height:560px;max-width:100%;height:auto;width:auto;object-fit:contain}
 }
+
+
+/* Tighten the poster-to-brochure spacing and keep the pair left-aligned. */
+@media(min-width:901px){
+  #gd-print{grid-template-columns:max-content max-content;column-gap:16px;justify-content:start;}
+  #gd-print figure{justify-self:start;margin:0;}
+}
