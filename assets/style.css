@@ -344,3 +344,10 @@ section{padding:clamp(64px,8vw,108px) 0}.sh{margin-bottom:clamp(28px,4vw,44px)}.
 #gd-print figure{width:fit-content;max-width:100%;justify-self:center;margin:0}
 #gd-print figure img{display:block;width:auto;max-width:100%;max-height:420px;height:auto;object-fit:contain;margin-inline:auto}
 @media(max-width:560px){#gd-print{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Compact the poster/brochure gallery: remove oversized empty gutters and keep cards grouped. */
+#gd-print{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:22px 24px;column-count:unset}
+#gd-print figure{flex:0 1 auto;width:fit-content;max-width:min(100%,620px);justify-self:auto;margin:0}
+#gd-print figure img{display:block;width:auto;max-width:100%;max-height:420px;height:auto;object-fit:contain;margin-inline:auto}
+@media(max-width:560px){#gd-print{justify-content:center;gap:18px}#gd-print figure{max-width:100%}}
