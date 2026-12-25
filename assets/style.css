@@ -422,7 +422,70 @@ section{padding:clamp(64px,8vw,108px) 0}.sh{margin-bottom:clamp(28px,4vw,44px)}.
   #gd-print figure{margin-left:0;margin-right:0}
 }
 
+/* Tool logo image fill – append at the end of style.css */
+.ti {
+    padding: 0;
+    overflow: hidden;
+    border-radius: 14px;
+}
 
-/* Tools section: branded marks and the three Craft tool icons. */
-.claude-ti{background:#f1c5aa!important}.claude-ti .tool-logo{width:31px;height:31px}.craft-ti{overflow:hidden;padding:5px}.craft-logo{width:42px;height:42px;object-fit:contain;display:block;border-radius:9px}.vector-ti{background:#e94a35!important}.photo-ti{background:#2868dc!important}.film-ti{background:#8956ec!important}
-@media(min-width:901px){.tg{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+/* Fill the square with the logo image */
+.ti:not(.ai-logo-stack) .tool-logo {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    display: block;
+    border-radius: inherit;
+}
+
+/* Keep AI tool icons in their existing layout */
+.ti.ai-logo-stack {
+    padding: 5px;
+    overflow: visible;
+}
+
+/* Remove the extra background from tool logo containers */
+.ti:not(.ai-logo-stack) {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}
+
+/* Keep logo images filling the square */
+.ti:not(.ai-logo-stack) .tool-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border: none;
+    box-shadow: none;
+}
+
+/* Blender logo size */
+.blender-logo {
+    width: 65% !important;
+    height: 65% !important;
+    object-fit: contain !important;
+    margin: auto;
+}
+
+/* AI Tools logo – size and background */
+.ti.ai-logo-stack {
+    width: 52px !important;
+    height: 52px !important;
+    padding: 0 !important;
+    background: #A8DCCB !important; /* Change to your preferred colour */
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Increase AI logo image size */
+.ti.ai-logo-stack img {
+    width: 46% !important;
+    height: 46% !important;
+    object-fit: contain !important;
+}
