@@ -421,3 +421,8 @@ section{padding:clamp(64px,8vw,108px) 0}.sh{margin-bottom:clamp(28px,4vw,44px)}.
   #gd-print{justify-content:flex-start;justify-items:start}
   #gd-print figure{margin-left:0;margin-right:0}
 }
+
+
+/* Tools section: branded marks and the three Craft tool icons. */
+.claude-ti{background:#f1c5aa!important}.claude-ti .tool-logo{width:31px;height:31px}.craft-ti{overflow:hidden;padding:5px}.craft-logo{width:42px;height:42px;object-fit:contain;display:block;border-radius:9px}.vector-ti{background:#e94a35!important}.photo-ti{background:#2868dc!important}.film-ti{background:#8956ec!important}
+@media(min-width:901px){.tg{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
