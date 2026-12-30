@@ -89,11 +89,12 @@ if(fm)fm.addEventListener('submit',function(e){
  try{last=Number(sessionStorage.getItem('portfolio_contact_last')||0)}catch(err){}
  if(now-last<30000){st.textContent='Please wait 30 seconds before sending another message.';st.className='fs err';return;}
  try{sessionStorage.setItem('portfolio_contact_last',String(now))}catch(err){}
- var bt=fm.querySelector('button');bt.disabled=true;st.className='fs';st.textContent='Sending…';
- fetch('https://formsubmit.co/ajax/keerthivasanhk56@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:m,message:g,_subject:'New message from your portfolio',_replyto:m,_template:'table'})})
- .then(function(r){if(!r.ok)throw new Error('Request failed');return r.json()})
- .then(function(j){if(j&&(j.success===false||j.success==='false'))throw new Error('Message rejected');fm.reset();st.className='fs ok';st.textContent='Thank you! Your message has been sent.';bt.disabled=false})
- .catch(function(){st.textContent='Opening your email app to send the message…';bt.disabled=false;location.href='mailto:keerthivasanhk56@gmail.com?subject='+encodeURIComponent('Portfolio message')+'&body='+encodeURIComponent(g+'\\n\\n'+n+' ('+m+')')});
+ var bt=fm.querySelector('button'),originalText=bt.textContent;bt.disabled=true;bt.textContent='Sending…';st.className='fs';st.textContent='Sending…';
+ var controller=new AbortController(),timeout=setTimeout(function(){controller.abort()},8000);
+ fetch('https://formsubmit.co/ajax/keerthivasanhk56@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:m,message:g,_subject:'New message from your portfolio',_replyto:m,_template:'table'}),signal:controller.signal})
+ .then(function(r){clearTimeout(timeout);if(!r.ok)throw new Error('Request failed');return r.json()})
+ .then(function(j){if(j&&(j.success===false||j.success==='false'))throw new Error('Message rejected');fm.reset();st.className='fs ok';st.textContent='Thank you! Your message has been sent.';bt.disabled=false;bt.textContent=originalText})
+ .catch(function(){clearTimeout(timeout);st.textContent='Opening your email app to send the message…';bt.textContent='Opening email…';bt.disabled=true;location.href='mailto:keerthivasanhk56@gmail.com?subject='+encodeURIComponent('Portfolio message')+'&body='+encodeURIComponent(g+'\\n\\n'+n+' ('+m+')')});
 });
 })();
 (function(){var b=$('#tt');if(!b)return;var r=document.documentElement;function cur(){return r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}function paint(){var n=cur();r.dataset.theme=n;b.setAttribute('aria-label',n=='dark'?'Switch to light theme':'Switch to dark theme');b.setAttribute('aria-pressed',n=='dark')}paint();b.addEventListener('click',function(){var n=cur()=='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}paint()})})();
