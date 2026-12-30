@@ -83,7 +83,7 @@ if(fm)fm.addEventListener('submit',function(e){
  var st=$('#fs'),d=new FormData(fm);
  if(d.get('_honey'))return;
  var n=String(d.get('name')||'').trim(),m=String(d.get('email')||'').trim(),g=String(d.get('message')||'').trim();
- if(!n||n.length>80||!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(m)||m.length>254||!g||g.length>3000){st.textContent='Please enter a name (up to 80 characters), a valid email and a message (up to 3,000 characters).';st.className='fs err';return;}
+ if(!n||n.length>80||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)||m.length>254||!g||g.length>3000){st.textContent='Please enter a name (up to 80 characters), a valid email and a message (up to 3,000 characters).';st.className='fs err';return;}
  // Browser cooldown is only basic spam friction; enforce rate limits on a server for real protection.
  var now=Date.now(),last=0;
  try{last=Number(sessionStorage.getItem('portfolio_contact_last')||0)}catch(err){}
