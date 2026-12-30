@@ -89,7 +89,7 @@ if(fm)fm.addEventListener('submit',function(e){
  try{last=Number(sessionStorage.getItem('portfolio_contact_last')||0)}catch(err){}
  if(now-last<30000){st.textContent='Please wait 30 seconds before sending another message.';st.className='fs err';return;}
  try{sessionStorage.setItem('portfolio_contact_last',String(now))}catch(err){}
- var bt=fm.querySelector('button'),originalText=bt.textContent;bt.disabled=true;bt.textContent='Sending…';st.className='fs';st.textContent='Sending…';
+ var bt=fm.querySelector('button'),originalText=bt.textContent;bt.disabled=true;bt.textContent='Sending…';st.className='fs';st.textContent='';
  var controller=new AbortController(),timeout=setTimeout(function(){controller.abort()},8000);
  fetch('https://formsubmit.co/ajax/keerthivasanhk56@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:n,email:m,message:g,_subject:'New message from your portfolio',_replyto:m,_template:'table'}),signal:controller.signal})
  .then(function(r){clearTimeout(timeout);if(!r.ok)throw new Error('Request failed');return r.json()})
